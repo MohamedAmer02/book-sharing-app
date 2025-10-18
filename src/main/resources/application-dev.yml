@@ -1,0 +1,41 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3307/book_sharing_app
+    username: username
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database: mysql
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+  mail:
+    host: localhost
+    port: 1025
+    username: mo
+    password: mo
+    properties:
+      mail:
+        smtp:
+          trust: "*"
+        auth: true
+        starttls:
+          enable: true
+        connectiontimeout: 5000
+        timeout: 3000
+        writetimeout: 5000
+application:
+  security:
+    jwt:
+      secret-key: f5e0809df94a01014fe16adb67e5885ebb0c9e005fa96d5f4ef6e50d769dbc13
+      expiration: 86400000 
+  mailing:
+    frontend:
+      activation-url: http://localhost:4200/activate-account
+  file:
+    uploud:
+      photos-output-path: ./uplouds
+server:
+  port: 8088
+logging:
+  level:
+    org.springframework.security: DEBUG
